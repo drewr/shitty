@@ -101,7 +101,8 @@ if system == "Linux":
         dependency(ldflags=["-lrt", "-lpthread"]),
     ]
 elif system == "Darwin":
-    darwin_frameworks = os.path.join(os.environ["OSX_SDK"], "System", "Library", "Frameworks") if "OSX_SDK" in os.environ else None
+    darwin_sdk = os.environ.get("OSX_SDK") or os.environ.get("SDKROOT")
+    darwin_frameworks = os.path.join(darwin_sdk, "System", "Library", "Frameworks") if darwin_sdk else None
     if darwin_frameworks:
         build.cppflags += [f"-F{darwin_frameworks}"]
     backend_source = "$(S)/platform_cocoa.mm"

@@ -83,7 +83,8 @@ else:
     brotli_common = dependency()
 
 if darwin:
-    darwin_frameworks = os.path.join(os.environ["OSX_SDK"], "System", "Library", "Frameworks") if "OSX_SDK" in os.environ else None
+    darwin_sdk = os.environ.get("OSX_SDK") or os.environ.get("SDKROOT")
+    darwin_frameworks = os.path.join(darwin_sdk, "System", "Library", "Frameworks") if darwin_sdk else None
     darwin_backend = dependency(ldflags=[
         *([f"-F{darwin_frameworks}"] if darwin_frameworks else []),
         "-Wl,-ObjC",
